@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SanCarlitos.Data;
 using SanCarlitos.Dtos;
-
+using SanCarlitos.Dtos.Consulta;
 using SanCarlitos.Dtos.Paginacion;
 using SanCarlitos.Models;
 using SanCarlitos.Repositories.Interfaces;
@@ -428,13 +428,32 @@ namespace SanCarlitos.Services
                 throw;
             }
         }
+
+
         public async Task<PagedResultDto<ConsultaDto>> ObtenerPaginadoAsync(
-    PaginacionQueryDto query)
+            ConsultaQueryDto query)
         {
+            string? mascotaNombre = string.IsNullOrWhiteSpace(query.MascotaNombre)
+                ? null
+                : query.MascotaNombre.Trim();
+
+            string? veterinarioNombre = string.IsNullOrWhiteSpace(query.VeterinarioNombre)
+                ? null
+                : query.VeterinarioNombre.Trim();
+
             var (items, totalCount) =
                 await _repository.ObtenerPaginadoAsync(
                     query.PageNumber,
                     query.PageSize,
+                    filtro: c =>
+                        (mascotaNombre == null && veterinarioNombre == null)
+                        ||
+                        (mascotaNombre != null &&
+                         c.Mascota.Nombre.Contains(mascotaNombre))
+                        ||
+                        (veterinarioNombre != null &&
+                         (c.Veterinario.Nombre + " " +
+                          c.Veterinario.Apellido).Contains(veterinarioNombre)),
                     ordenar: q => q.OrderBy(c => c.Id),
                     incluir: q => q
                         .Include(c => c.Mascota)
@@ -453,5 +472,7 @@ namespace SanCarlitos.Services
                     totalCount / (double)query.PageSize)
             };
         }
+
+
     }
 }

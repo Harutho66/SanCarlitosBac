@@ -1,5 +1,6 @@
 ﻿
 using SanCarlitos.Dtos;
+using SanCarlitos.Dtos.Consulta;
 using SanCarlitos.Dtos.Paginacion;
 
 namespace SanCarlitos.Services.Interfaces
@@ -28,7 +29,6 @@ namespace SanCarlitos.Services.Interfaces
             CrearCompletaAsync(CrearConsultaCompletaDto dto);
 
         Task<(bool Exito, string Mensaje)> EliminarAsync(int id);
-        Task<PagedResultDto<ConsultaDto>> ObtenerPaginadoAsync(
-    PaginacionQueryDto query);
+        Task<PagedResultDto<ConsultaDto>> ObtenerPaginadoAsync(ConsultaQueryDto query);
     }
 }
