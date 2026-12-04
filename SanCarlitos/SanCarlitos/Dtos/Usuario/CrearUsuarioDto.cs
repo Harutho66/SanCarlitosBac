@@ -18,5 +18,8 @@ namespace SanCarlitos.Dtos.Usuario
         [StringLength(100, MinimumLength = 8)]
         public string Password { get; set; } = string.Empty;
 
+        [Required]
+        [RegularExpression("^(Usuario|Administrador)$")]
+        public string Rol { get; set; } = "Usuario";
     }
 }

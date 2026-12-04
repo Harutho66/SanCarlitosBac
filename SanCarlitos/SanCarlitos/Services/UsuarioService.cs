@@ -67,7 +67,7 @@ namespace SanCarlitos.Services
 
             usuario.NombreUsuario = nombreUsuario;
             usuario.Correo = correo;
-            usuario.Rol = "Usuario";
+            usuario.Rol = dto.Rol;
             usuario.Activo = true;
             usuario.Eliminado = false;
             usuario.FechaRegistro = DateTime.UtcNow;
